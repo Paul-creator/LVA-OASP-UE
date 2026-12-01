@@ -41,3 +41,9 @@
 
 - Aufgabenblätter liegen im jeweiligen Übungsordner. Das PDF von Assignment 1 wurde ausdrücklich nach `assignments/01/Assignment1.pdf` verschoben. Der abgegebene Lösungsstand bleibt erhalten.
 - Assignment 2 übernimmt die Struktur des aktuellen Assignment 1 mit zentralem LaTeX-Paket, `src/`, `images/` und aufgabenweisen Lösungsdateien.
+
+## Struktur und Layout · Nutzerentscheidung vom 01.12.2026
+
+- Die vom Kollegen für Assignment 2 eingeführte Struktur und das Layout werden für weitere Arbeiten übernommen. Maßgeblicher Einstieg ist [main.tex](../assignments/02/main.tex).
+- Lösungsdateien liegen direkt unter `tasks/` als `01_solution.tex`, `02_solution.tex` usw. Skripte liegen unter `src/`, Abbildungen unter `images/`. Das assignmentbezogene `acronyms.tex` wird im Anhang eingebunden.
+- Die Aufgaben 2 und 3 dienen mit Aufgabenstellung im `note-block` und den vorhandenen Formel- und Verweisformaten als aktuelle Layoutbeispiele. Für mathematische Ausdrücke die tatsächlich definierten Befehle aus `exercises.sty` verwenden, einschließlich `\pd`, `\pnd` und `\exp`.

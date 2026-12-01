@@ -2,8 +2,10 @@
 
 Die [Aufgabenstellung](Assignment2.pdf) umfasst vier Aufgaben. Abgabe laut Blatt am 03.12.2026 um 08:00 Uhr per Moodle.
 
-- `main.tex` bindet vier Aufgaben mit Teilaufgaben unter `tasks/01/` bis `tasks/04/` ein. Die Lösungen enthalten Platzhalter.
+- `main.tex` bindet die vier Dateien `tasks/01_solution.tex` bis `tasks/04_solution.tex` ein. Aufgaben 2 und 3 sind ausgearbeitet, Aufgaben 1 und 4 enthalten Platzhalter.
 - Skripte kommen nach `src/`, Abbildungen nach `images/`.
+- `acronyms.tex` enthält das Abkürzungsverzeichnis und wird im Anhang eingebunden.
+- Aufgabenstellungen stehen wie in Aufgaben 2 und 3 in `note-block`-Boxen.
 - Layout, Teamangaben und Mathematikbefehle kommen aus [exercises.sty](../../typesetting/exercises.sty).
 
 ## PDF bauen
@@ -19,13 +21,3 @@ Die lokale `latexmkrc` ergänzt den Suchpfad zu `typesetting/`. Das PDF liegt be
 ## Weitere Aufgabenblätter
 
 Diesen Ordner unter der nächsten Nummer kopieren. Aufgabenblatt, Titel, Blattnummer, Datum und Aufgabenabschnitte anpassen. Übernommene Lösungen, Skripte, Abbildungen und Build-Ausgaben in der neuen Kopie bereinigen.
-Das gemeinsame PDF liegt danach unter `build/main.pdf`.
-
-## Nächstes Aufgabenblatt beginnen
-
-Den zuletzt verwendeten Übungsordner unter der nächsten Nummer kopieren.
-Im neuen Ordner die Angaben und `\input`-Zeilen in `main.tex` anpassen, die
-Aufgabenabschnitte durch die neuen ersetzen und alte Skripte, Abbildungen
-und gegebenenfalls den `build/`-Ordner aus der Kopie entfernen. Danach das
-PDF erneut bauen. Verbesserungen an der Struktur können direkt in der
-laufenden Übung vorgenommen werden und gehen beim nächsten Kopieren mit.

@@ -1,6 +1,6 @@
 # Knowledge Base · OASP UE WS 2026
 
-Das Repository dient der Bearbeitung der Übung zu Optimum and Adaptive Signal Processing Systems. Für Assignment 1 liegen Lösungen zu allen fünf Aufgaben vor. Assignment 2 zu MVU und CRLB ist als Arbeitsgerüst mit vier Aufgaben vorbereitet. [Aktueller Arbeitsstand](status.md)
+Das Repository dient der Bearbeitung der Übung zu Optimum and Adaptive Signal Processing Systems. Für Assignment 1 liegen Lösungen zu allen fünf Aufgaben vor. In Assignment 2 sind Aufgaben 2 und 3 ausgearbeitet. Aufgaben 1 und 4 stehen noch aus. [Aktueller Arbeitsstand](status.md)
 
 ## Dokumentationskarte
 
@@ -10,7 +10,7 @@ Das Repository dient der Bearbeitung der Übung zu Optimum and Adaptive Signal P
 
 ## Quellen
 
-- [Assignment 2](../assignments/02/Assignment2.pdf) ist die aktuelle Aufgabenstellung. [main.tex](../assignments/02/main.tex) bindet die vier vorbereiteten Aufgaben ein.
+- [Assignment 2](../assignments/02/Assignment2.pdf) ist die aktuelle Aufgabenstellung. [main.tex](../assignments/02/main.tex) bindet die vier Aufgaben ein.
 
 - [Assignment 1](../assignments/01/Assignment1.pdf) enthält die verbindliche Aufgabenstellung, Eingabedaten und Abgabevorgaben laut vorliegendem Blatt.
 - Das [Projekt-README](../README.md) verlinkt den aktuellen Übungsordner. Dort stehen [Build- und Kopieranleitung](../assignments/02/README.md).

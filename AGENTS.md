@@ -5,3 +5,5 @@
 - Schlage nach wesentlichen Arbeiten konkrete Aktualisierungen der Knowledge Base vor. Bestätigte Fakten und ausdrücklich getroffene Nutzerentscheidungen dürfen dokumentiert werden. Lege unsichere Schlussfolgerungen zunächst als Kandidaten zur Übernahme vor. Fehlende Belege als „unklar“ oder „noch nicht geprüft“ kennzeichnen.
 - Verlinke auf fachliche Details in den Originalquellen und übernimm keine Geheimnisse oder Zugangsdaten.
 - Eine Dokumentationsfreigabe ist keine technische Freigabe. Keine automatischen Commits oder Pushes ohne Auftrag.
+
+- Beurteile Fragen zur VL-Klausurrelevanz zuerst anhand konkreter Altfragen und Prüfungsberichte. Vergleiche Aufgabenform und Rechentiefe und unterscheide Anwendung, Begriffsfragen und Beweise. Folien belegen den Vorlesungsstoff. Laut unbestätigter Auskunft an den Nutzer liegt der Klausurschwerpunkt stärker auf Anwendung als auf Beweisen.
