@@ -1,14 +1,178 @@
 % !TEX root = ../main.tex
-\section{DC level in WGN}
+\section{DC level in WGN}\label{sec:task01}
+
+\begin{note-block}
+We observe $x[n]=A+w[n]$ for $n=0,\ldots,N-1$. The DC level $A$ is
+known and the variance $\sigma^2$ of the zero-mean \acs{WGN} is unknown.
+\begin{enumerate}[label={(\alph*)}]
+    \item Derive the CRLB for unbiased estimation of $\sigma^2$.
+    \item Show that the mean squared residual is an efficient estimator.
+    \item Find the bias, variance and mean squared error when the residual
+    sum of squares is divided by $N+2$.
+\end{enumerate}
+\end{note-block}
 
 \subsection{CRLB for the noise variance}
 
-\emph{Solution to be added.}
+Set $\theta=\sigma^2>0$. We want to evaluate the Cramér--Rao
+lower bound for an unbiased estimator $\hat{\theta}$.
+\begin{theorem-block}[Cramér--Rao Lower Bound]
+\[
+    \Var{\hat{\theta}}
+    \geq \frac{1}{-\E{\pnd[\ln p(\vec{x};\theta)]{2}{\theta}}}.
+\]
+\end{theorem-block}
+
+The observations are independent because the noise is white and Gaussian
+and $A$ is a known constant. The joint density therefore factors as
+\[
+    p(\vec{x};\theta)=\prod_{n=0}^{N-1}p(x[n];\theta).
+\]
+Each $x[n]$ is Gaussian with mean $A$ and variance $\theta$. Multiplying
+the individual densities gives
+\begin{boxed-block}
+\[
+    p(\vec{x};\theta)
+    = (2\pi\theta)^{-N/2}
+      \exp{-\frac{1}{2\theta}\sum_{n=0}^{N-1}(x[n]-A)^2}.
+\]
+\end{boxed-block}
+
+Taking the logarithm gives
+\[
+    \ell(\theta)=\ln p(\vec{x};\theta)
+    =-\frac{N}{2}\ln(2\pi\theta)
+     -\frac{1}{2\theta}\sum_{n=0}^{N-1}(x[n]-A)^2.
+\]
+For fixed observations, the residual sum is constant with respect to
+$\theta$. Differentiating gives
+\begin{align*}
+    \pd[\ell(\theta)]{\theta}
+    &= -\frac{N}{2\theta}
+       +\frac{1}{2\theta^2}\sum_{n=0}^{N-1}(x[n]-A)^2,\\
+    \pnd[\ell(\theta)]{2}{\theta}
+    &= \frac{N}{2\theta^2}
+       -\frac{1}{\theta^3}\sum_{n=0}^{N-1}(x[n]-A)^2.
+\end{align*}
+The Fisher information is the negative expected value of the second
+derivative. Substituting it and using linearity of expectation gives
+\begin{align*}
+    I(\theta)
+    &= -\E{\pnd[\ell(\theta)]{2}{\theta}}\\
+    &= -\frac{N}{2\theta^2}
+       +\frac{1}{\theta^3}\sum_{n=0}^{N-1}\E{(x[n]-A)^2}.
+\end{align*}
+From the observation model, $x[n]-A=w[n]$. Since the noise is
+zero mean, $\E{w[n]}=0$ and
+\begin{align*}
+    \Var{w[n]}
+    &= \E{w[n]^2}-\bigl(\E{w[n]}\bigr)^2\\
+    &= \E{w[n]^2}=\sigma^2=\theta.
+\end{align*}
+Thus every term in the sum contributes $\theta$.
+\[
+    \sum_{n=0}^{N-1}\E{(x[n]-A)^2}
+    = \sum_{n=0}^{N-1}\E{w[n]^2}
+    = \sum_{n=0}^{N-1}\theta
+    = N\theta.
+\]
+Substituting this sum into the Fisher information gives
+\begin{align*}
+    I(\theta)
+    &= -\frac{N}{2\theta^2}+\frac{N\theta}{\theta^3}
+     = \frac{N}{2\theta^2}.
+\end{align*}
+Taking the reciprocal gives the bound for any unbiased estimator.
+\begin{boxed-block}
+\begin{equation}
+    \Var{\hat{\sigma}^2}\geq\frac{1}{I(\theta)}
+    =\frac{2\theta^2}{N}=\frac{2(\sigma^2)^2}{N}.
+\end{equation}
+\end{boxed-block}
 
 \subsection{Efficiency of the unbiased estimator}
 
-\emph{Solution to be added.}
+A variance estimator $\hat{\sigma}^2$ is \textbf{efficient} if both
+conditions hold.
+\begin{enumerate}
+    \item It is unbiased, so $\E{\hat{\sigma}^2}=\sigma^2$.
+    \item Its variance attains the Cramér--Rao lower bound from part~(a).
+\end{enumerate}
+We check these conditions in turn.
+
+The estimator is
+\[
+    \hat{\sigma}^2=\frac{1}{N}\sum_{n=0}^{N-1}(x[n]-A)^2.
+\]
+By linearity of expectation and the result from part~(a),
+\begin{align*}
+    \E{\hat{\sigma}^2}
+    &= \frac{1}{N}\sum_{n=0}^{N-1}\E{(x[n]-A)^2}\\
+    &= \frac{1}{N}\sum_{n=0}^{N-1}\E{w[n]^2}
+     = \frac{1}{N}\sum_{n=0}^{N-1}\theta\\
+    &= \frac{N\theta}{N}=\sigma^2.
+\end{align*}
+The squared residuals are independent because each is a function of one
+independent sample. Their variances therefore add.
+\begin{align*}
+    \Var{\hat{\sigma}^2}
+    &= \frac{1}{N^2}\Var{\sum_{n=0}^{N-1}(x[n]-A)^2}\\
+    &= \frac{1}{N^2}\sum_{n=0}^{N-1}\Var{w[n]^2}.
+\end{align*}
+For each term in this sum, the Gaussian fourth moment gives
+\begin{align*}
+    \Var{w[n]^2}
+    &= \E{w[n]^4}-\bigl(\E{w[n]^2}\bigr)^2\\
+    &= 3(\sigma^2)^2-(\sigma^2)^2=2(\sigma^2)^2.
+\end{align*}
+Substituting this into the sum gives
+\begin{align*}
+    \Var{\hat{\sigma}^2}
+    &= \frac{1}{N^2}\sum_{n=0}^{N-1}2(\sigma^2)^2\\
+    &= \frac{2N(\sigma^2)^2}{N^2}=\frac{2(\sigma^2)^2}{N}.
+\end{align*}
+The estimator is unbiased and attains the CRLB, so it is efficient and
+has minimum variance among unbiased estimators.
 
 \subsection{Bias, variance and MSE of the alternative estimator}
 
-\emph{Solution to be added.}
+The alternative estimator is
+\[
+    \tilde{\sigma}^2=\frac{1}{N+2}\sum_{n=0}^{N-1}(x[n]-A)^2.
+\]
+Its bias follows from the same expected squared residual as in part~(b).
+\begin{align*}
+    \operatorname{Bias}(\tilde{\sigma}^2)
+    &= \E{\tilde{\sigma}^2}-\theta\\
+    &= \frac{1}{N+2}\Biggl(\sum_{n=0}^{N-1}\E{(x[n]-A)^2}\Biggr)-\theta\\
+    &= \frac{N\theta}{N+2}-\theta
+     = -\frac{2\sigma^2}{N+2}.
+\end{align*}
+The squared residuals are independent, so their variances add.
+\begin{align*}
+    \Var{\tilde{\sigma}^2}
+    &= \frac{1}{(N+2)^2}\Var{\sum_{n=0}^{N-1}(x[n]-A)^2}\\
+    &= \frac{1}{(N+2)^2}\sum_{n=0}^{N-1}\Var{w[n]^2}\\
+    &= \frac{2N(\sigma^2)^2}{(N+2)^2}.
+\end{align*}
+For an estimator $\hat{\theta}$ with bias $b(\hat{\theta})$, the mean
+squared error is
+\begin{boxed-block}
+\[
+    \operatorname{MSE}(\hat{\theta})
+    = \Var{\hat{\theta}} + b(\hat{\theta})^2.
+\]
+\end{boxed-block}
+Substituting the variance and bias of $\tilde{\sigma}^2$ gives
+\begin{boxed-block}
+\begin{align*}
+    \operatorname{MSE}(\tilde{\sigma}^2)
+    &= \frac{2N(\sigma^2)^2}{(N+2)^2}
+       +\frac{4(\sigma^2)^2}{(N+2)^2}\\
+    &= \frac{2(\sigma^2)^2}{N+2}
+     < \frac{2(\sigma^2)^2}{N}
+     = \operatorname{MSE}(\hat{\sigma}^2).
+\end{align*}
+\end{boxed-block}
+The reduction in variance outweighs the squared bias for every
+$\sigma^2>0$. The CRLB in part~(a) applies to unbiased estimators.
