@@ -1,10 +1,123 @@
 % !TEX root = ../main.tex
-\section{CRLB for correlated measurements}
+\section{CRLB for correlated measurements}\label{sec:task04}
+
+\begin{note-block}
+We observe $x[0]=A+w[0]$ and $x[1]=A+w[1]$. The noise vector is
+zero-mean Gaussian with covariance
+\[
+    \mat{C}=\sigma^2\begin{bmatrix}1&\rho\\\rho&1\end{bmatrix}.
+\]
+\begin{enumerate}[label={(\alph*)}]
+    \item Find the CRLB for $A$ and compare it with the WGN case.
+    \item Explain the limits $\rho\to 1$ and $\rho\to -1$.
+\end{enumerate}
+\end{note-block}
 
 \subsection{CRLB and comparison with WGN}
 
-\emph{Solution to be added.}
+We want to evaluate the Cramér--Rao lower bound for an unbiased
+estimator $\hat A$.
+\begin{theorem-block}[Cramér--Rao Lower Bound]
+\[
+    \Var{\hat A}\geq\frac{1}{I(A)},\qquad
+    I(A)=-\E{\pnd[\ln p(\vec{x};A)]{2}{A}}.
+\]
+\end{theorem-block}
+
+Write $\vec{x}=A\vec{1}+\vec{w}$, where $\vec{1}=[1,1]^\T$.
+For $\sigma^2>0$ and $\abs{\rho}<1$, the covariance is invertible.
+The joint Gaussian density with mean $A\vec{1}$ and covariance
+$\mat{C}$ is
+\[
+    p(\vec{x};A)=\frac{1}{2\pi\sqrt{\det\mat{C}}}
+    \exp{-\frac{1}{2}(\vec{x}-A\vec{1})^\T
+                  \mat{C}^{-1}(\vec{x}-A\vec{1})}.
+\]
+Taking the logarithm gives
+\[
+    \ell(A)=-\ln(2\pi)-\frac{1}{2}\ln(\det\mat{C})
+    -\frac{1}{2}(\vec{x}-A\vec{1})^\T
+                  \mat{C}^{-1}(\vec{x}-A\vec{1}).
+\]
+The first two terms are constant with respect to $A$. Applying the
+product rule to the quadratic form gives
+\begin{align*}
+    \pd[\ell(A)]{A}
+    &= -\frac{1}{2}\bigl[
+       -\vec{1}^\T\mat{C}^{-1}(\vec{x}-A\vec{1})
+       -(\vec{x}-A\vec{1})^\T\mat{C}^{-1}\vec{1}\bigr]\\
+    &= \vec{1}^\T\mat{C}^{-1}(\vec{x}-A\vec{1}).
+\end{align*}
+The two scalar terms are equal because $\mat{C}^{-1}$ is symmetric.
+Differentiating again yields
+\[
+    \pnd[\ell(A)]{2}{A}
+    = \vec{1}^\T\mat{C}^{-1}(-\vec{1})
+    = -\vec{1}^\T\mat{C}^{-1}\vec{1}.
+\]
+The second derivative is independent of the observations, so its
+expectation equals the expression itself. Taking the negative
+expectation and substituting the inverse covariance matrix gives
+\begin{align*}
+    I(A)
+    &= -\E{\pnd[\ell(A)]{2}{A}}
+     = \vec{1}^\T\mat{C}^{-1}\vec{1}\\
+    &= \frac{1}{\sigma^2(1-\rho^2)}
+       \begin{bmatrix}1&1\end{bmatrix}
+       \begin{bmatrix}1&-\rho\\-\rho&1\end{bmatrix}
+       \begin{bmatrix}1\\1\end{bmatrix}\\
+    &= \frac{1}{\sigma^2(1-\rho^2)}
+       \begin{bmatrix}1&1\end{bmatrix}
+       \begin{bmatrix}1-\rho\\1-\rho\end{bmatrix}\\
+    &= \frac{2(1-\rho)}{\sigma^2(1-\rho^2)}
+     = \frac{2}{\sigma^2(1+\rho)}.
+\end{align*}
+\begin{boxed-block}
+\begin{equation}
+    \Var{\hat A}\geq\frac{1}{I(A)}
+    =\frac{\sigma^2(1+\rho)}{2}.
+\end{equation}
+\end{boxed-block}
+For WGN, $\rho=0$ and the bound is $\sigma^2/2$. Relative to that
+case, positive correlation raises the bound and negative correlation
+lowers it.
 
 \subsection{Limits of the correlation coefficient}
 
-\emph{Solution to be added.}
+To see what the limits mean for estimation, consider the sample mean.
+Substituting both observations gives
+\[
+    \hat A=\frac{x[0]+x[1]}{2}
+    = \frac{(A+w[0])+(A+w[1])}{2}
+    = A+\frac{w[0]+w[1]}{2}.
+\]
+Both noise samples have zero mean, so $\E{\hat A}=A$.
+The variance of the average includes the covariance of the two samples.
+\begin{align*}
+    \Var{\hat A}
+    &= \frac{1}{4}\Var{w[0]+w[1]}\\
+    &= \frac{1}{4}\bigl(\Var{w[0]}+\Var{w[1]}+2\Cov{w[0]}{w[1]}\bigr)\\
+    &= \frac{1}{4}(2\sigma^2+2\rho\sigma^2)
+     = \frac{\sigma^2(1+\rho)}{2}.
+\end{align*}
+Thus the sample mean attains the bound for $\abs{\rho}<1$. At the
+endpoints, $\mat{C}$ is singular. Perfect correlation and equal noise
+variances give $w[1]=\rho w[0]$ almost surely when $\rho=\pm1$.
+We can therefore substitute directly into the estimation error
+$\hat A-A=(w[0]+w[1])/2$.
+\begin{itemize}
+    \item \textbf{Perfect positive correlation.}
+    At $\rho=1$, both measurements have the same error.
+    \[
+        \hat A-A=\frac{w[0]+w[0]}{2}=w[0].
+    \]
+    Averaging preserves that error, so the bound tends to the variance
+    of a single measurement, $\sigma^2$, as $\rho\to1$.
+    \item \textbf{Perfect negative correlation.}
+    At $\rho=-1$, the errors have equal magnitude and opposite signs.
+    \[
+        \hat A-A=\frac{w[0]-w[0]}{2}=0.
+    \]
+    Averaging cancels the errors and recovers $A$ exactly. The bound
+    tends to zero as $\rho\to-1$.
+\end{itemize}
