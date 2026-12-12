@@ -16,9 +16,10 @@
 \RequirePackage{diagbox}
 \RequirePackage{acronym}
 \RequirePackage{todonotes}
+\RequirePackage{vscodeicons}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Font
+%% Static Title Page Contents
 
 \AtBeginDocument{
     \subtitle{Optimum and Adaptive Signal Processing Systems\\WS 2026}
@@ -26,6 +27,8 @@
     \partnerlogo{logos/isp}
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Font
 
 \RequirePackage{fontspec}
 \RequirePackage{unicode-math}
@@ -54,9 +57,8 @@
 \definecolor{Gray2}{HTML}{9893a5}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Math
+%% Math (unicode-math package required)
 
-% with the unicode-math package
 \renewcommand{\vec}[1]{% Vectors
     \symbf{#1}
 }

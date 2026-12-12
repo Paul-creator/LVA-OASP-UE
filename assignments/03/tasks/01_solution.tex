@@ -1,0 +1,17 @@
+% !TEX root = ../main.tex
+\section{Maximum Likelihood estimation (scalar case)}\label{sec:task01}
+
+\begin{note-block}
+We observe N samples of WGN with variance $\sigma^2$ whose power in dB is given as
+\[
+P = 10 \log_{10}\sigma^2
+\]
+is to be estimated.
+
+\begin{enumerate}[label={(\alph*)}]
+    \item Find the MLE for $\sigma^2$ (use the log-likelihood function) 
+    \item Write down the MLE for the power $P$ in dB. Hint: Make use of the invariance property of the MLE.
+    \item If it is not possible to find the MLE analytically, it can be determined graphically by finding the maximum of the likelihood function $p(\vec{x};\sigma^2)$, where $\vec{x}$ are the WGN samples. Do this by employing a grid search for the given problem. Choose reasonable parameters for your simulation. Put a plot of the likelihood function and its maximum in your report. \vscodeicon[filetype]{matlab}
+    \item Depending on the chosen number of samples $N$ in the previous step, the likelihood function varies more or less. Plot (in a single figure) the likelihood function with $N = 10$ for $10$ runs with each different (regenerated) WGN samples and variance $\sigma^2 = 9$. Put the plot in your report. Find an explanation for the observed behavior of the different curves. \vscodeicon[filetype]{matlab}
+\end{enumerate}
+\end{note-block}
