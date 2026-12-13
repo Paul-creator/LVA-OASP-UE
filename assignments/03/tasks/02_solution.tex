@@ -12,3 +12,72 @@ where A and the variance $\sigma^2$ of the \acs{WGN} $w$ are unknown.
     \item Is the \acs{MLE} the \acs{MVU}?
 \end{enumerate}
 \end{note-block}
+
+\subsection{MLE for the Vector parameter case}
+The likelihood function $p(x;\vec{\theta})$ and log-likelihood function $L(\vec{\theta}, x)$ for WGN are
+\begin{align}
+    p(\vec{x};\vec{\theta}) &= \frac{1}{(2\pi\sigma^2)^{N/2}}\exp{-\frac{1}{2\sigma^2}\sum_{n=0}^{N-1}(x[n]-A)^2} \label{eq:vec-pdf} \\
+    L(\vec\theta,\vec{x}) &= -\frac{N}{2}\ln{2\pi} - \frac{N}{2}\ln{\sigma^2} - \frac{1}{2\sigma^2}\sum_{n=0}^{N-1}(x[n]-A)^2
+\end{align}
+To find the maximum, we calculate the gradient of $L(\vec{\theta}, \vec{x})$ w.r.t. $\vec\theta$.
+\begin{align*}
+    \nabla_{\vec\theta} L(\vec{\theta}, \vec{x}) =
+    \begin{bmatrix}
+    \pd{A} \\ \pd{\sigma^2}
+    \end{bmatrix}
+    \left(-\frac{N}{2}\ln{2\pi} - \frac{N}{2}\ln{\sigma^2} - \frac{1}{2\sigma^2}\sum_{n=0}^{N-1}(x[n]-A)^2 \right)
+\end{align*}
+Derivation for $\hat A$:
+\begin{align}
+    -\frac{1}{2\sigma^2}\pd{A}\Big|_{A=\hat A}\sum_{n=0}^{N-1}(x[n]-A)^2
+    &= -\frac{1}{2\sigma^2}\sum_{n=0}^{N-1}\pd[(x{[n]}-A)^2]{A}\Big|_{A=\hat A} \notag \\
+    &= \frac{1}{\sigma^2}\sum_{n=0}^{N-1}(x[n]-\hat A) \notag\\
+    &= \frac{1}{\sigma^2}\sum_{n=0}^{N-1}x[n]-\frac{1}{\sigma^2}\sum_{n=0}^{N-1}\hat A \notag \\
+    &= \frac{1}{\sigma^2}\sum_{n=0}^{N-1}x[n]-\frac{N}{\sigma^2}\hat A \label{eq:dL-dA}
+\end{align}
+For the derivative w.r.t. $\sigma^2$, the steps are the same as in \autoref{eq:mle-analytical}, but with considering the mean $\hat A$. The gradient is then
+\begin{equation}
+    \nabla_{\vec\theta} L(\vec{\theta}, \vec{x}) =
+    \begin{bmatrix}
+    \pd[L]{A} \\ \pd[L]{\sigma^2}
+    \end{bmatrix} = \begin{bmatrix}
+        \frac{1}{\hat\sigma^2}\sum_{n=0}^{N-1}x[n]-\frac{N}{\hat\sigma^2}\hat A \\
+        -\frac{N}{2\hat\sigma^2} + \frac{(\hat\sigma^{2})^{-2}}{2} \sum_{n=0}^{N-1}(x[n]-\hat A)^2
+    \end{bmatrix}
+\end{equation}
+Setting the gradient to zero gives
+\begin{equation*}
+    \hat A = \frac{1}{N}\sum_{n=0}^{N-1}x[n] \qquad \hat\sigma^2 = \frac{1}{N} \sum_{n=0}^{N-1}(x[n]-\hat A)^2
+\end{equation*}
+Finally, the \acs{MLE} in the vector parameter case is given in \autoref{eq:theta}.
+\begin{boxed-block}
+\begin{equation}
+    \hat{\vec\theta} = \begin{bmatrix}
+    \hat A \\ \hat\sigma^2
+    \end{bmatrix} = \begin{bmatrix}
+        \frac{1}{N}\sum_{n=0}^{N-1}x[n] \\
+        \frac{1}{N} \sum_{n=0}^{N-1}(x[n]-\hat A)^2
+    \end{bmatrix}\label{eq:theta}
+\end{equation}
+\end{boxed-block}
+
+This finite maximum exists when $\sum_{n=0}^{N-1}(x[n]-\hat A)^2>0$. If all
+observations are identical, the likelihood is unbounded as $\sigma^2\to 0$,
+so no finite MLE for $\sigma^2$ exists.
+
+\subsection{Is the MLE the MVU?}
+
+For $\hat{\vec{\theta}}$ to be MVU, $\hat A$ and $\hat\sigma^2$ must be unbiased. The biased-ness of $\hat\theta$ is given by $b(\theta)=\E{\hat\theta}-\theta$, so the expected value of the estimator needs to be the true value for an unbiased estimator, however
+\begin{align*}
+    \E{\hat\sigma^2}
+    &= \frac{1}{N}\E{\sum_{n=0}^{N-1}(x[n]-\hat A)^2} \\
+    &= \frac{1}{N}\left(\E{\sum_{n=0}^{N-1}(x[n]-A)^2} -N\E{(\hat A-A)^2}\right) \\
+    &= \frac{1}{N}\left(N\sigma^2-N\Var{\hat A}\right) \\
+    &= \sigma^2-\frac{\sigma^2}{N}
+     = \frac{N-1}{N}\sigma^2.
+\end{align*}
+Therefore, the bias of the MLE for $\sigma^2$ is
+\[
+    b(\sigma^2) = \E{\hat\sigma^2}-\sigma^2 = -\frac{\sigma^2}{N} \neq 0
+\]
+and the MLE is not the MVU. For an unbiased estimator, the divisor in the variance estimate should be $N-1$ instead of $N$.

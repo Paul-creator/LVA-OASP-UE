@@ -2,16 +2,73 @@
 \section{Maximum Likelihood estimation (scalar case)}\label{sec:task01}
 
 \begin{note-block}
-We observe N samples of WGN with variance $\sigma^2$ whose power in dB is given as
+We observe N samples of \acs{WGN} with variance $\sigma^2$ whose power in dB is given as
 \[
 P = 10 \log_{10}\sigma^2
 \]
 is to be estimated.
 
 \begin{enumerate}[label={(\alph*)}]
-    \item Find the MLE for $\sigma^2$ (use the log-likelihood function) 
-    \item Write down the MLE for the power $P$ in dB. Hint: Make use of the invariance property of the MLE.
-    \item If it is not possible to find the MLE analytically, it can be determined graphically by finding the maximum of the likelihood function $p(\vec{x};\sigma^2)$, where $\vec{x}$ are the WGN samples. Do this by employing a grid search for the given problem. Choose reasonable parameters for your simulation. Put a plot of the likelihood function and its maximum in your report. \vscodeicon[filetype]{matlab}
+    \item Find the \acs{MLE} for $\sigma^2$ (use the log-likelihood function) 
+    \item Write down the \acs{MLE} for the power $P$ in dB. Hint: Make use of the invariance property of the \acs{MLE}.
+    \item If it is not possible to find the \acs{MLE} analytically, it can be determined graphically by finding the maximum of the likelihood function $p(\vec{x};\sigma^2)$, where $\vec{x}$ are the WGN samples. Do this by employing a grid search for the given problem. Choose reasonable parameters for your simulation. Put a plot of the likelihood function and its maximum in your report. \vscodeicon[filetype]{matlab}
     \item Depending on the chosen number of samples $N$ in the previous step, the likelihood function varies more or less. Plot (in a single figure) the likelihood function with $N = 10$ for $10$ runs with each different (regenerated) WGN samples and variance $\sigma^2 = 9$. Put the plot in your report. Find an explanation for the observed behavior of the different curves. \vscodeicon[filetype]{matlab}
 \end{enumerate}
 \end{note-block}
+\subsection{MLE for Variance}
+The \acs{MLE} is $\hat{\sigma}^2 = \argmax{p(\vec{x};\sigma^2)}{\sigma^2} = \argmax{L(\sigma^2, \vec{x})}{\sigma^2}$, where $x[n]$ are the fixed \acs{WGN} measurements with zero mean and unknown variance $\sigma^2$. The likelihood function $p[\vec{x};\sigma^2]$ and log-likelihood function $L[\vec{x};\sigma^2]$ for WGN are
+\begin{align}
+    p(\vec{x};\sigma^2) &= \frac{1}{(2\pi\sigma^2)^{N/2}}\exp{-\frac{1}{2\sigma^2}\sum_{n=0}^{N-1}x^2[n]} \label{eq:wgn-pdf}\\
+    L(\sigma^2,\vec{x})
+    &= \ln{p(\vec{x};\sigma^2)} \notag \\
+    &= -\frac{N}{2}\ln{2\pi\sigma^2} - \frac{1}{2\sigma^2}\sum_{n=0}^{N-1}x^2[n] \notag \\
+    &= -\frac{N}{2}\ln{2\pi} - \frac{N}{2}\ln{\sigma^2} - \frac{1}{2\sigma^2}\sum_{n=0}^{N-1}x^2[n] 
+\end{align}
+To find the maximum, we differentiate w.r.t. $\sigma^2$
+\begin{align}
+    \pd[L(\sigma^2, \vec{x})]{\sigma^2}\Bigg|_{\sigma^2=\hat\sigma^2} 
+    &= -\frac{N}{2} \pd[\ln\sigma^2]{\sigma^2}\Bigg|_{\sigma^2 = \hat\sigma^2} - \frac{1}{2}\left(\sum_{n=0}^{N-1}x^2[n]\right) \pd[(\sigma^{2})^{-1}]{\sigma^2}\Bigg|_{\sigma=\hat\sigma} \notag\\
+    &= -\frac{N}{2\hat\sigma^2} + \frac{(\hat\sigma^{2})^{-2}}{2} \sum_{n=0}^{N-1}x^2[n] \label{eq:dL-dsigma}
+\end{align}
+Setting the gradient in \autoref{eq:dL-dA} to zero gives
+\begin{equation*}
+    \frac{N}{2\hat\sigma^2} = \frac{(\hat\sigma^{2})^{-2}}{2} \sum_{n=0}^{N-1}x^2[n]
+\end{equation*}
+The \acs{MLE} is then
+\begin{boxed-block}
+\begin{equation}
+    \hat\sigma^2 = \frac{1}{N} \sum_{n=0}^{N-1}x^2[n]\label{eq:mle-analytical}
+\end{equation}
+\end{boxed-block}
+
+\subsection{MLE for Noise Power}
+
+\begin{theorem-block}[MLE Invariance]
+If $\hat\sigma^2$ is the \acs{MLE}, then for any function $f(\sigma^2)$, its \acs{MLE} is $f(\hat\sigma^2)$.
+\end{theorem-block}
+
+So the \acs{MLE} for the noise power is
+\begin{equation}
+    \hat P = 10\log_{10}\left(\frac{1}{N}\sum_{n=0}^{N-1}x^2[n]\right)
+\end{equation}
+
+\subsection{Grid Search for MLE}
+
+The likelihood on $N=100$ measurements of \acs{WGN} with a true variance of $\sigma^2 = 9$ is shown in \autoref{fig:ml}. The variance is swept from $(0, 25]$ (excluding $0$) and the likelihood evaluated from the respective \acs{PDF} (\autoref{eq:wgn-pdf}) for each particular variance with the given measurements. The arg max in the parameter sweep is $\hat\sigma^2 = 8.86$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.66\textwidth]{01c_likelihood.pdf}
+    \caption{Likelihood grid search with $N=100$, and $\sigma^2=9$}\label{fig:ml}
+\end{figure}
+
+The estimate is also calculated analytically with \autoref{eq:mle-analytical} which yields $\hat\sigma^2 = 8.84$.
+
+\subsection{Likelihood variation}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{01d_likelihood_runs.pdf}
+    \caption{Likelihood variation for $N = 10$, $10$ realizations, $\sigma^2=9$}\label{fig:ml-variation}
+\end{figure}
+The simulation was carried out and the results are shown in \autoref{fig:ml-variation}.
+The \acs{CRLB} for the variance estimation of \acs{WGN} was shown in Assignment 2 Task 1a to be $\Var{\hat\sigma^2} \geq \frac{2(\sigma^2)^2}{N}$. A low number of samples $N$, the estimate itself has a higher variance, which explains the variations in the likelihood.

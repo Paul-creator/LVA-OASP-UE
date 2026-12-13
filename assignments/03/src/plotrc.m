@@ -15,12 +15,6 @@ function [rc, colors] = plotrc
     
     k = ["width", "height", "lineWidth", "fontName", "fontSize"];
     rc = dictionary(k, {.5, 3.0, 2, "Times New Roman", 12});
-    
-    hexColors = [colors("Blue1"); colors("Red1"); colors("Magenta1")];
-    rgbMatrix = cell2mat(arrayfun(@(x) sscanf(x, '#%2x%2x%2x').'/255, hexColors, 'UniformOutput', false));
-    
-    % Apply it globally
-    set(groot, 'defaultAxesColorOrder', rgbMatrix)
 
     % Override Default Axes Settings
     set(groot, 'defaultAxesBox', 'on');
@@ -39,27 +33,31 @@ function [rc, colors] = plotrc
     set(groot, 'defaultAxesFontSize', rc{"fontSize"});
     set(groot, 'defaultAxesLineWidth', 1);
     set(groot, 'defaultLineLineWidth', rc{"lineWidth"});
+    
+    % Color cycler
+    hexColors = [colors("Blue1"); colors("Red1"); colors("Magenta1")];
+    rgbMatrix = cell2mat(arrayfun(@(x) sscanf(x, '#%2x%2x%2x').'/255, hexColors, 'UniformOutput', false));
     set(groot, 'defaultAxesColorOrder', rgbMatrix);
 end
 
 function example
     [rc, colors] = plotrc();
 
-    fig = figure('Units', 'inches', 'Position', [2, 2, rc("width"), rc("height")]);
+    fig = figure('Units', 'inches', 'Position', [2, 2, rc{"width"}, rc{"height"}]);
     
     x = linspace(0, 10, 100);
     y1 = sin(x);
     y2 = cos(x);
     
     hold on;
-    p1 = plot(x, y1, 'Color', colors("Blue1"), 'LineWidth', rc("lineWidth"), 'LineStyle', '-');
-    p2 = plot(x, y2, 'Color', colors("Red1"), 'LineWidth', rc("lineWidth"), 'LineStyle', '--');
+    p1 = plot(x, y1, 'LineWidth', rc{"lineWidth"}, 'LineStyle', '-');
+    p2 = plot(x, y2, 'LineWidth', rc{"lineWidth"}, 'LineStyle', '--');
     hold off;
     
     ax = gca;
-    set(ax, 'XLabel', text('String', 'Time (s)', 'FontName', rc("fontName"), 'FontSize', fontSize));
-    set(ax, 'YLabel', text('String', 'Amplitude (V)', 'FontName', rc("fontName"), 'FontSize', fontSize));
-    title('System Response', 'FontName', rc("fontName"), 'FontSize', rc("fontSize"), 'FontWeight', 'bold');
+    set(ax, 'XLabel', text('String', 'Time (s)', 'FontName', rc{"fontName"}, 'FontSize', fontSize));
+    set(ax, 'YLabel', text('String', 'Amplitude (V)', 'FontName', rc{"fontName"}, 'FontSize', fontSize));
+    title('System Response', 'FontName', rc{"fontName"}, 'FontSize', rc{"fontSize"}, 'FontWeight', 'bold');
     
     lgd = legend([p1, p2], {'Channel A', 'Channel B'}, ...
         'Location', 'best', ...

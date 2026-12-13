@@ -108,7 +108,7 @@
     \frac{\partial #1}{\partial #2}
 }
 \newcommand{\pnd}[3][]{% nth order Partial Derivative Operator. 
-    \frac{ \partial^{#2} #1}{ \partial #3^2 }%
+    \frac{ \partial^{#2} #1}{ \partial {#3}^2 }%
 } 
 \newcommand{\expj}[2][]{% Complex Exponential. The Optional parameter may be used to place a - sign before the imaginary j 
     e^{#1\jmath #2}
@@ -118,6 +118,9 @@
 }
 \renewcommand{\exp}[1]{%
     \operatorname{exp}\left[#1\right]%
+}
+\newcommand{\argmax}[2]{%
+    \underset{#2}{\operatorname{argmax}}\left(#1\right)%
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
