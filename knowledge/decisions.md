@@ -47,3 +47,9 @@
 - Die vom Kollegen für Assignment 2 eingeführte Struktur und das Layout werden für weitere Arbeiten übernommen. Maßgeblicher Einstieg ist [main.tex](../assignments/02/main.tex).
 - Lösungsdateien liegen direkt unter `tasks/` als `01_solution.tex`, `02_solution.tex` usw. Skripte liegen unter `src/`, Abbildungen unter `images/`. Das assignmentbezogene `acronyms.tex` wird im Anhang eingebunden.
 - Die Aufgaben 2 und 3 dienen mit Aufgabenstellung im `note-block` und den vorhandenen Formel- und Verweisformaten als aktuelle Layoutbeispiele. Für mathematische Ausdrücke die tatsächlich definierten Befehle aus `exercises.sty` verwenden, einschließlich `\pd`, `\pnd` und `\exp`.
+
+## Abgabe und Skripte
+
+- Laut `UE_course_info.pdf` (Abschnitte „Numerical Exercises“, „Submission“ und „Submission checklist“) kennzeichnet das MATLAB-Symbol numerische Aufgaben. MATLAB, Octave und Python sind zulässig. Pro numerischer Aufgabe ist ein ausführbares Einstiegsskript mit kurzer Beschreibung vorgesehen. Hilfsfunktionen sind erlaubt.
+- Nutzerentscheidung vom 15.12.2026. Für das ZIP die vorhandene Projekt-PDF unter dem Abgabenamen und die Originalskripte samt benötigten Hilfsdateien übernehmen. Leere Ordner weglassen. Abweichungen melden und keine Korrekturen oder Zusammenführungen nur in der Abgabekopie vornehmen.
+- Für die Prüfungsvorbereitung sollen Formeln und MATLAB-Rechenweg leicht vergleichbar bleiben. [Aufgabe 3](../assignments/03/tasks/03_solution.tex) zeigt die LS-Formel und erklärt den Backslash. [Aufgabe 4](../assignments/03/src/Task04.m) baut die Faltungsmatrix spaltenweise in einer Schleife auf.

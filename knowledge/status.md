@@ -1,13 +1,13 @@
 # Arbeitsstand
 
-Stand 14.12.2026.
+Stand 15.12.2026.
 
 ## Assignment 3
 
-- Alle vier Aufgaben sind ausgearbeitet. [Aufgabe 3](../assignments/03/tasks/03_solution.tex) enthält das Modell und das numerische Ergebnis. [Task03.m](../assignments/03/src/Task03.m) lieferte in MATLAB R2025b mit dem Backslash-Operator (1; 2,05). Beide Normalgleichungen wurden numerisch geprüft.
+- Alle vier Aufgaben sind ausgearbeitet. [Aufgabe 3](../assignments/03/tasks/03_solution.tex) enthält das Modell, die LS-Formel und das numerische Ergebnis. [Task03.m](../assignments/03/src/Task03.m) lieferte in MATLAB R2025b mit dem Backslash-Operator (1; 2,05). Beide Normalgleichungen wurden numerisch geprüft.
 - Für [Aufgabe 4](../assignments/03/tasks/04_solution.tex) wurde das [MATLAB-Skript](../assignments/03/src/Task04.m) mit 100 000 Läufen und Seed 1 in MATLAB R2025b ausgeführt. Bei der gewählten Impulsantwort sinkt der geschätzte MSE durch die Nebenbedingung von 0,00651429 auf 0,00603693.
 - Die Herleitungen in [Aufgabe 2](../assignments/03/tasks/02_solution.tex) wurden am 13.12.2026 mit den Vorlesungsfolien abgeglichen. Der MLE-Vektor ist nicht MVU, weil sein Varianzanteil verzerrt ist. Details und Aussagegrenzen stehen in [Belegte Erkenntnisse](findings.md).
-- Der LuaLaTeX-Build von Assignment 3 war nach der Überarbeitung erfolgreich.
+- Das [Abgabe-ZIP](../submissions/OASP_UE_Assignment3_k12136610_k12344729.zip) enthält die kompilierte PDF und sechs unveränderte MATLAB-Dateien aus `4af5eb4`. [Prüfgrenzen und offene Punkte zu Aufgabe 1](findings.md#assignment-3).
 
 ## Projektvorgaben
 
@@ -17,8 +17,8 @@ Stand 14.12.2026.
 
 ## Nächste Schritte
 
-1. Aufgabe 3 zur Übung selbst nachrechnen.
-2. Das vollständige Protokoll fachlich gegenlesen.
+1. Abgabetermin in Moodle prüfen. Das [Blatt, S. 1](../assignments/03/Assignment3.pdf) nennt trotz WS 2026 den 17.12.2025 um 08:00 Uhr. Im [Protokoll](../assignments/03/main.tex) steht der 17.12.2026. Der verbindliche Termin ist unklar.
+2. Moodle-Upload durch das Team klären. Bisher ist nur die Erstellung des ZIP belegt.
 
 ## Historische Hinweise zum abgegebenen Assignment 1
 
