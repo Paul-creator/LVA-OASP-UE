@@ -1,6 +1,6 @@
 # Knowledge Base · OASP UE WS 2026
 
-Das Repository dient der Bearbeitung der Übung zu Optimum and Adaptive Signal Processing Systems. Assignment 1 ist bereits zur Kontrolle abgegeben. Assignment 3 ist der aktuelle Arbeitsstand: Aufgaben 1 und 2 sind ausgearbeitet, Aufgaben 3 und 4 stehen noch aus. [Aktueller Arbeitsstand](status.md)
+Das Repository dient der Bearbeitung der Übung zu Optimum and Adaptive Signal Processing Systems. Assignment 1 ist bereits zur Kontrolle abgegeben. In Assignment 3 sind alle vier Aufgaben ausgearbeitet. [Aktueller Arbeitsstand](status.md)
 
 ## Dokumentationskarte
 

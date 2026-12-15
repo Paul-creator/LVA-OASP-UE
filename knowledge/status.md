@@ -1,10 +1,11 @@
 # Arbeitsstand
 
-Stand 13.12.2026, lokaler Git-Stand `1eaab68`.
+Stand 14.12.2026.
 
 ## Assignment 3
 
-- Die Aufgaben 1 und 2 sind ausgearbeitet; Aufgaben 3 und 4 enthalten derzeit nur ihre Abschnittsüberschriften.
+- Alle vier Aufgaben sind ausgearbeitet. [Aufgabe 3](../assignments/03/tasks/03_solution.tex) enthält das Modell und das numerische Ergebnis. [Task03.m](../assignments/03/src/Task03.m) lieferte in MATLAB R2025b mit dem Backslash-Operator (1; 2,05). Beide Normalgleichungen wurden numerisch geprüft.
+- Für [Aufgabe 4](../assignments/03/tasks/04_solution.tex) wurde das [MATLAB-Skript](../assignments/03/src/Task04.m) mit 100 000 Läufen und Seed 1 in MATLAB R2025b ausgeführt. Bei der gewählten Impulsantwort sinkt der geschätzte MSE durch die Nebenbedingung von 0,00651429 auf 0,00603693.
 - Die Herleitungen in [Aufgabe 2](../assignments/03/tasks/02_solution.tex) wurden am 13.12.2026 mit den Vorlesungsfolien abgeglichen. Der MLE-Vektor ist nicht MVU, weil sein Varianzanteil verzerrt ist. Details und Aussagegrenzen stehen in [Belegte Erkenntnisse](findings.md).
 - Der LuaLaTeX-Build von Assignment 3 war nach der Überarbeitung erfolgreich.
 
@@ -16,8 +17,8 @@ Stand 13.12.2026, lokaler Git-Stand `1eaab68`.
 
 ## Nächste Schritte
 
-1. Aufgaben 3 und 4 von Assignment 3 ausarbeiten.
-2. Das doppelte Abschnittslabel beheben und anschließend das gemeinsame Protokoll fachlich gegenlesen und bauen.
+1. Aufgabe 3 zur Übung selbst nachrechnen.
+2. Das vollständige Protokoll fachlich gegenlesen.
 
 ## Historische Hinweise zum abgegebenen Assignment 1
 

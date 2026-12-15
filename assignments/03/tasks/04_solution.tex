@@ -1,2 +1,71 @@
 % !TEX root = ../main.tex
 \section{Constrained LS Estimation}\label{sec:task04}
+
+\begin{note-block}
+We observe $\vec{x}=\mat{H}\vec{h}+\vec{w}$ for a four-tap impulse
+response and the input $\vec{u}=[1,0.5,0,0,1,0.8,0.2]^\T$. The ten
+noise samples are uncorrelated, zero-mean Gaussian with variance $10^{-2}$.
+\begin{enumerate}[label={(\alph*)}]
+    \item Express the zero DC gain as a linear constraint and choose an
+    impulse response satisfying it.
+    \item Implement constrained LS and estimate its MSE.
+    \item Compare with ordinary LS.
+\end{enumerate}
+\end{note-block}
+
+\subsection{Constraint and impulse response}
+
+For a constant input $c$, the steady-state output is
+$c(h_1+h_2+h_3+h_4)$. Zero DC gain therefore gives
+\[
+    \vec{a}^{\T}\vec{h}=b,
+    \qquad
+    \vec{a}=\begin{bmatrix}1\\1\\1\\1\end{bmatrix},\qquad b=0.
+\]
+We use $\vec{h}=[1,-0.5,0.25,-0.75]^\T$ in every run.
+Its entries sum to $1-0.5+0.25-0.75=0$.
+
+\subsection{Constrained LS and simulation}
+
+The convolution matrix $\mat{H}$ has ten rows because full convolution
+produces $7+4-1=10$ samples. Its $j$th column is the input delayed by
+$j-1$ samples and padded with zeros to length ten.
+
+For each noisy observation $\vec{x}$, we first compute the ordinary LS estimate
+\[
+    \hat{\vec{h}}_{\mathrm{LS}}
+    =(\mat{H}^{\T}\mat{H})^{-1}\mat{H}^{\T}\vec{x}.
+\]
+The sum of the estimated taps may differ from $b=0$. The constrained
+estimator distributes this error across the four taps so that their sum is zero.
+\[
+    \hat{\vec{h}}_{\mathrm{CLS}}
+    =\hat{\vec{h}}_{\mathrm{LS}}
+    -\underbrace{\frac{(\mat{H}^{\T}\mat{H})^{-1}\vec{a}}
+        {\vec{a}^{\T}(\mat{H}^{\T}\mat{H})^{-1}\vec{a}}}_{\text{correction weights}}
+     \underbrace{\bigl(\vec{a}^{\T}\hat{\vec{h}}_{\mathrm{LS}}-b\bigr)}_{\text{sum error}}.
+\]
+
+We use $R=100\,000$ runs with seed $1$ and the Mersenne Twister.
+In each run, the same noisy observation is used for both estimators. We
+average the squared error over the four taps and all runs.
+\[
+    \widehat{\operatorname{MSE}}
+    = \frac{1}{4R}\sum_{r=1}^{R}\sum_{j=1}^{4}
+      \bigl(\hat h_j^{(r)}-h_j\bigr)^2.
+\]
+
+\subsection{Comparison with ordinary LS}
+
+The MATLAB simulation gives
+\begin{boxed-block}
+\begin{align*}
+    \widehat{\operatorname{MSE}}_{\mathrm{LS}}  &= 0.00651429,\\
+    \widehat{\operatorname{MSE}}_{\mathrm{CLS}} &= 0.00603693.
+\end{align*}
+\end{boxed-block}
+The constrained estimator reduces the MSE by about $7.33\%$ in this
+simulation. The true taps sum to zero, so any nonzero sum of the
+estimated taps is due to the noise. Enforcing the constraint corrects
+this deviation while retaining a least-squares fit within the allowed
+set of impulse responses.

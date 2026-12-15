@@ -1,2 +1,46 @@
 % !TEX root = ../main.tex
 \section{LS in over-determined systems of equations}\label{sec:task03}
+
+\begin{note-block}
+Consider the overdetermined system
+\[
+\begin{aligned}
+ x_1+2x_2 &= 5, & 3x_1+4x_2 &= 11,\\
+5x_1+6x_2 &= 18, & 7x_1+8x_2 &= 23.
+\end{aligned}
+\]
+\begin{enumerate}[label={(\alph*)}]
+    \item Write the system in matrix form allowing for errors.
+    \item Compute the least squares estimates of $x_1$ and $x_2$.
+\end{enumerate}
+\end{note-block}
+
+\subsection{Matrix form with a noise vector}
+
+Each row of $\mat{A}$ contains the coefficients of one equation.
+The noise vector $\vec{w}$ accounts for the difference between the
+given right-hand side and the model prediction.
+\[
+    \vec{b}=\mat{A}\vec{x}+\vec{w}
+    \quad\Longleftrightarrow\quad
+    \begin{bmatrix}5\\11\\18\\23\end{bmatrix}
+    =
+    \begin{bmatrix}1&2\\3&4\\5&6\\7&8\end{bmatrix}
+    \begin{bmatrix}x_1\\x_2\end{bmatrix}
+    +\begin{bmatrix}w_1\\w_2\\w_3\\w_4\end{bmatrix}.
+\]
+
+\subsection{Least squares estimate}
+
+Since $\mat{A}$ has full column rank, the least squares estimate is
+\[
+    \hat{\vec{x}}_{\mathrm{LS}}
+    =(\mat{A}^{\T}\mat{A})^{-1}\mat{A}^{\T}\vec{b}.
+\]
+In \texttt{Task03.m}, MATLAB's backslash operator computes this estimate directly from
+$\mat{A}$ and $\vec{b}$ without forming the inverse explicitly.
+\begin{boxed-block}
+\[
+    \hat{\vec{x}}_{\mathrm{LS}}=\begin{bmatrix}1\\2.05\end{bmatrix}.
+\]
+\end{boxed-block}
